@@ -1,0 +1,26 @@
+class ApiError extends Error{
+    constructor(statusCode,message){
+        super(message); //this calls the the error constructor
+        this.statusCode=statusCode
+
+
+    }
+    static badRequest(message="bad request"){
+        return new ApiError(400,message);
+    }
+    static unauthorized(message="Unauthorized"){
+        return new ApiError(409,message);
+    }
+    static conflict(message="Conflict"){
+        return new ApiError(409,message);
+    }
+    static forbidden(message="forbiddem"){
+        return new ApiError(412,message);
+    }
+    static notfound(message = "notfound") {
+        return new ApiError(412, message);
+      }
+    }
+    export  default ApiError
+    
+
